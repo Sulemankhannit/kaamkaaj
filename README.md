@@ -1,6 +1,7 @@
-# KaamKaaj: The Accountability Engine
+﻿# KaamKaaj: The Accountability Engine (Backend API)
 
-> **To-do lists are broken. They rely on willpower. KaamKaaj relies on proof.**
+> **FastAPI + PostgreSQL + Gemini AI backend powering [KaamKaaj](https://kaamkaaj-sooty.vercel.app) — a gamified task accountability engine where proof is mandatory.**  
+> Looking for the Next.js PWA frontend? See **[Kaamkaaj-web](https://github.com/Sulemankhannit/Kaamkaaj-web)**.
 
 ---
 
@@ -272,6 +273,15 @@ KaamKaaj isn't just a website. It's a **Progressive Web App (PWA)** that install
 
 ## System Architecture
 
+```mermaid
+flowchart LR
+    Client["Next.js PWA (Kaamkaaj-web)"] -->|JWT + Multipart Proof| API["FastAPI Backend"]
+    API -->|SQLModel / Alembic| DB[("PostgreSQL (Neon)")]
+    API -->|Upload Proof Image| Cloud["Cloudinary"]
+    API -->|Background Task: Evaluate Proof| Gemini["Google Gemini API"]
+    Gemini -->|Approve / Reject + Roast| DB
+```
+
 ### Backend
 - **FastAPI** (Python) — High-performance async API
 - **PostgreSQL** (Neon.tech) — Serverless database
@@ -331,6 +341,25 @@ KaamKaaj isn't just a website. It's a **Progressive Web App (PWA)** that install
 
 ---
 
+## Local Setup (Backend)
+
+```bash
+git clone https://github.com/Sulemankhannit/kaamkaaj.git
+cd kaamkaaj
+
+python -m venv venv
+# Windows: venv\Scripts\activate | macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+
+# Configure environment variables (DATABASE_URL, GEMINI_API_KEY, CLOUDINARY_*, JWT_SECRET)
+alembic upgrade head
+uvicorn main:app --reload
+```
+
+API docs will be available at `http://localhost:8000/docs`.
+
+---
+
 *Rise. Grind. Verify. Repeat.*
 
 ---
@@ -338,3 +367,4 @@ KaamKaaj isn't just a website. It's a **Progressive Web App (PWA)** that install
 **Built by [Suleman Khan](https://github.com/Sulemankhannit)**
 
 *"The grind doesn't stop. Neither does your potential."*
+
